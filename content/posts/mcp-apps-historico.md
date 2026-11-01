@@ -16,7 +16,7 @@ published: true
 
 Quando a Anthropic lançou o Model Context Protocol, em 25 de novembro de 2024, a proposta era padronizar como um assistente de IA acessa ferramentas e fontes de dados. Uma ferramenta MCP recebia uma chamada e devolvia um resultado, normalmente texto ou JSON. Quem decidia como mostrar aquilo ao usuário era o modelo, escrevendo uma resposta.
 
-Isso funciona bem para perguntas simples, mas tem limites claros. Uma tabela gerada pelo modelo pode sair diferente a cada execução, e não há garantia de que os números foram copiados sem erro. Um formulário, um mapa ou um gráfico interativo simplesmente não cabem numa resposta de texto.
+Isso funciona bem para perguntas simples. Uma tabela gerada pelo modelo pode sair diferente a cada execução, e não há garantia de que os números foram copiados sem erro. Um formulário, um mapa ou um gráfico interativo simplesmente não cabem numa resposta de texto.
 
 ### 2025: dois caminhos paralelos
 
@@ -81,11 +81,11 @@ O que mais me chama atenção nessa história é o caminho que ela percorreu: um
 * **The New Stack:** MCP-UI Creators on Why AI Agents Need Rich User Interfaces. Disponível em: [https://thenewstack.io/mcp-ui-creators-on-why-ai-agents-need-rich-user-interfaces/](https://thenewstack.io/mcp-ui-creators-on-why-ai-agents-need-rich-user-interfaces/)
 * **Simon Willison:** OpenAI DevDay 2025 live blog (06/10/2025). Disponível em: [https://simonwillison.net/2025/Oct/6/openai-devday-live-blog/](https://simonwillison.net/2025/Oct/6/openai-devday-live-blog/)
 * **MCP Blog:** MCP Apps: Extending servers with interactive user interfaces (21/11/2025). Disponível em: [https://blog.modelcontextprotocol.io/posts/2025-11-21-mcp-apps/](https://blog.modelcontextprotocol.io/posts/2025-11-21-mcp-apps/)
-* **Model Context Protocol:** SEP-1865, MCP Apps: Interactive User Interfaces for MCP. Disponível em: [https://modelcontextprotocol.io/community/seps/1865-mcp-apps-interactive-user-interfaces-for-mcp](https://modelcontextprotocol.io/community/seps/1865-mcp-apps-interactive-user-interfaces-for-mcp)
-* **Anthropic:** Donating the Model Context Protocol and establishing the Agentic AI Foundation (09/12/2025). Disponível em: [https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation](https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation)
+* **Model Context Protocol:** SEP-1865, MCP Apps: Interactive User Interfaces for MCP. Disponível em: [https://modelcontextprotocol.io/seps/1865-mcp-apps-interactive-user-interfaces-for-mcp](https://modelcontextprotocol.io/seps/1865-mcp-apps-interactive-user-interfaces-for-mcp)
+* **Anthropic:** Donating MCP to the Agentic AI Foundation (09/12/2025). Disponível em: [https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation](https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation)
 * **MCP Blog:** MCP Apps: Bringing UI Capabilities To MCP Clients (26/01/2026). Disponível em: [https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/)
 * **The Register:** Claude supports MCP Apps, presents UI within chat window (26/01/2026). Disponível em: [https://www.theregister.com/special-features/2026/01/26/claude-supports-mcp-apps-presents-ui-within-chat-window/4645652](https://www.theregister.com/special-features/2026/01/26/claude-supports-mcp-apps-presents-ui-within-chat-window/4645652)
 * **GitHub:** modelcontextprotocol/ext-apps. Disponível em: [https://github.com/modelcontextprotocol/ext-apps](https://github.com/modelcontextprotocol/ext-apps)
 * **MCP Blog:** The 2026-07-28 Specification (28/07/2026). Disponível em: [https://blog.modelcontextprotocol.io/posts/2026-07-28/](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
 * **MCP Blog:** The New MCP Roadmap (22/08/2026). Disponível em: [https://blog.modelcontextprotocol.io/posts/mcp-roadmap/](https://blog.modelcontextprotocol.io/posts/mcp-roadmap/)
-* **Scott Logic:** MCP Apps: your UI, their chat (16/09/2026). Disponível em: [https://blog.scottlogic.com/2026/09/16/mcp-apps-your-ui-their-chat.html](https://blog.scottlogic.com/2026/09/16/mcp-apps-your-ui-their-chat.html)
+* **Scott Logic:** MCP Apps: Your UI, Their Chat (16/09/2026). Disponível em: [https://blog.scottlogic.com/2026/09/16/mcp-apps-your-ui-their-chat.html](https://blog.scottlogic.com/2026/09/16/mcp-apps-your-ui-their-chat.html)
