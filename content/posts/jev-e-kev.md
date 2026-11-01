@@ -9,7 +9,7 @@ tags:
 published: true
 ---
 
-**TL;DR;** O Jev, lançado pela TypeSafe AI em setembro de 2026, é um modelo que não gera texto: ele recebe um conteúdo e perguntas fechadas e devolve decisões com probabilidade. É mais rápido e barato que um LLM para classificar, rotear e moderar. Dois dias depois apareceu o Kev, de Jared Palmer, uma família de modelos abertos que segue a mesma API. A versão maior do Kev fica a menos de um ponto do Jev em dados que nunca viu, e a menor roda num notebook. A ressalva é que quase todas as comparações foram publicadas pelos próprios autores.
+**TL;DR;** O Jev, lançado pela TypeSafe AI em setembro de 2026, é um modelo que não gera texto: ele recebe um conteúdo e perguntas fechadas e devolve decisões com probabilidade. É mais rápido e barato que um LLM para classificar, rotear e moderar. Dois dias depois apareceu o Kev, de Jared Palmer, uma família de modelos abertos que segue a mesma API. A versão maior do Kev fica a menos de um ponto do Jev em dados que nunca viu, e a menor roda num notebook, mas com resultados bem inferiores. A ressalva é que quase todas as comparações foram publicadas pelos próprios autores.
 
 ### Um modelo que não escreve
 
@@ -91,6 +91,8 @@ Existem outras alternativas com propostas diferentes. O **Laya**, da Convai, tem
 A ideia por trás do Jev é simples o bastante para ter sido reproduzida em dias: separar uma decisão da geração de texto, devolver probabilidades calibradas e cobrar pouco por isso. O que ele ainda tem de vantagem é a acurácia sem ajuste, especialmente quando a pergunta depende de conhecimento geral.
 
 O Kev ganha em outros pontos. Os dados não saem da sua infraestrutura, não há lista de espera, o custo é o da sua própria GPU e dá para ajustar o modelo para o seu caso por poucos dólares. Como a API é a mesma, também dá para começar com o Jev e migrar depois, ou fazer o contrário, sem reescrever a integração.
+
+Mas é importante não confundir rodar na máquina pessoal com estar pronto para produção. O Kev-0.8B, que roda num notebook, é ótimo para experimentar e entender a ideia, mas acerta 0,648 em dados novos. Os resultados próximos do Jev só aparecem no Kev-27B, que precisa de uma GPU de 80 GB. Para produção, a conta real é a de manter um modelo grande rodando, não a de um notebook.
 
 Para quem já usa LLMs só para classificar coisas, os dois apontam na mesma direção: muita dessa decisão pode ir para um modelo menor e mais barato, desde que se meça a acurácia nos seus próprios dados antes.
 
