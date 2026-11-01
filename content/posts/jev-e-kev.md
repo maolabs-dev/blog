@@ -9,7 +9,7 @@ tags:
 published: true
 ---
 
-**TL;DR;** O Jev, lançado pela TypeSafe AI em setembro de 2026, é um modelo que não gera texto: ele recebe um conteúdo e perguntas fechadas e devolve decisões com probabilidade. É mais rápido e barato que um LLM para classificar, rotear e moderar. Dois dias depois apareceu o Kev, de Jared Palmer, uma família de modelos abertos que segue a mesma API. A versão maior do Kev fica a menos de um ponto do Jev em dados que nunca viu, e a menor roda num notebook, mas com resultados bem inferiores. A ressalva é que quase todas as comparações foram publicadas pelos próprios autores.
+**TL;DR;** O Jev, lançado pela TypeSafe AI em setembro de 2026, é um modelo que não gera texto: ele recebe um conteúdo e perguntas fechadas e devolve decisões com probabilidade. É mais rápido e barato que um LLM para classificar, rotear e moderar. Dois dias depois apareceu o Kev, de Jared Palmer, uma família de modelos abertos que segue a mesma API. A versão maior do Kev fica a menos de um ponto do Jev em dados que nunca viu, e a menor roda num notebook, mas com resultados bem inferiores. A OpenAI respondeu duas semanas depois com uma API no mesmo formato. A ressalva é que quase todas as comparações foram publicadas pelos próprios autores.
 
 ### Um modelo que não escreve
 
@@ -86,9 +86,17 @@ O Kev não está nessa lista. Então, por enquanto, a afirmação de que ele che
 
 Existem outras alternativas com propostas diferentes. O **Laya**, da Convai, tem 421M de parâmetros e roda em CPU em cerca de 40 ms por pergunta, mas precisa de ajuste fino para ter bons resultados. O **SemIf** usa um Qwen de 4B sem nenhum treino e lê a resposta direto das probabilidades do modelo.
 
+### E as grandes empresas?
+
+A OpenAI respondeu rápido. No DevDay de 29 de setembro, duas semanas depois do Jev, ela anunciou a **Decisions API**, que a TechCrunch chegou a chamar de clone do Jev. A API entrou em beta pública em 6 de outubro e ficou disponível para todos em 22 de outubro.
+
+O formato é praticamente o mesmo. Há três tipos de pergunta: `predicate`, que devolve a probabilidade de uma afirmação ser verdadeira, `choice` e `score`. As escolhas e notas vêm com a distribuição de probabilidades e um campo de confiança. As diferenças estão nos detalhes: ela aceita imagens e JSON além de texto, permite até 400 perguntas por requisição e roda sobre o GPT-6 Luna, um modelo geral. Segundo a OpenAI, ela é cerca de 10 vezes mais rápida do que fazer a mesma pergunta ao Luna pela API normal. A documentação não cita o Jev.
+
+A Anthropic, até agora, não lançou nada parecido. O que ela lançou em 7 de outubro foi o **Claude Haiku 5.5**, um modelo geral pequeno, bem mais barato que o anterior e com ajuste de esforço, que a empresa posiciona para tarefas repetitivas e de alto volume, entre elas classificação e roteamento. Ele continua gerando texto, sem um endpoint de decisão próprio. É uma aposta diferente: em vez de criar um modelo separado, deixar o modelo geral pequeno barato o bastante para esse tipo de tarefa.
+
 ### Vale a pena?
 
-A ideia por trás do Jev é simples o bastante para ter sido reproduzida em dias: separar uma decisão da geração de texto, devolver probabilidades calibradas e cobrar pouco por isso. O que ele ainda tem de vantagem é a acurácia sem ajuste, especialmente quando a pergunta depende de conhecimento geral.
+A ideia por trás do Jev é simples o bastante para ter sido reproduzida em dias: separar uma decisão da geração de texto, devolver probabilidades calibradas e cobrar pouco por isso. O fato de a OpenAI ter adotado o mesmo formato mostra que não se trata só da aposta de uma startup. O que o Jev ainda tem de vantagem é a acurácia sem ajuste, especialmente quando a pergunta depende de conhecimento geral.
 
 O Kev ganha em outros pontos. Os dados não saem da sua infraestrutura, não há lista de espera, o custo é o da sua própria GPU e dá para ajustar o modelo para o seu caso por poucos dólares. Como a API é a mesma, também dá para começar com o Jev e migrar depois, ou fazer o contrário, sem reescrever a integração.
 
@@ -101,6 +109,11 @@ Para quem já usa LLMs só para classificar coisas, os dois apontam na mesma dir
 * **The Batch (DeepLearning.AI):** Jev, A Classification Model, Takes the Developer World By Storm, Spawns Imitators (25/09/2026). Disponível em: [https://www.deeplearning.ai/the-batch/models-built-to-do-one-thing-well](https://www.deeplearning.ai/the-batch/models-built-to-do-one-thing-well)
 * **VKTR:** ChatGPT Co-Creator Launches Jev, an AI Model Built for Machines, Not People (16/09/2026). Disponível em: [https://www.vktr.com/ai-platforms/chatgpt-cocreator-launches-typesafe-ai-with-jev/](https://www.vktr.com/ai-platforms/chatgpt-cocreator-launches-typesafe-ai-with-jev/)
 * **TechCrunch:** Jev is Vercel's fastest-adopted AI model ever (16/10/2026). Disponível em: [https://techcrunch.com/2026/10/16/jev-is-vercels-fastest-adopted-ai-model-ever/](https://techcrunch.com/2026/10/16/jev-is-vercels-fastest-adopted-ai-model-ever/)
+* **TechCrunch:** OpenAI's Jev clone could help the frontier lab stop its swarming agents (30/09/2026). Disponível em: [https://techcrunch.com/2026/09/30/openais-jev-clone-could-help-the-frontier-lab-stop-its-swarming-agents/](https://techcrunch.com/2026/09/30/openais-jev-clone-could-help-the-frontier-lab-stop-its-swarming-agents/)
+* **OpenAI Developer Community:** Decisions API is now available in Public Beta (06/10/2026). Disponível em: [https://community.openai.com/t/decisions-api-is-now-available-in-public-beta/1403877](https://community.openai.com/t/decisions-api-is-now-available-in-public-beta/1403877)
+* **OpenAI:** Decisions (documentação). Disponível em: [https://developers.openai.com/api/docs/guides/decisions](https://developers.openai.com/api/docs/guides/decisions)
+* **OpenAI:** Changelog da API. Disponível em: [https://developers.openai.com/api/docs/changelog](https://developers.openai.com/api/docs/changelog)
+* **Anthropic:** Introducing Claude Haiku 5.5 (07/10/2026). Disponível em: [https://www.anthropic.com/claude-haiku-5-5](https://www.anthropic.com/claude-haiku-5-5)
 * **Archer Hume:** Jev's Architecture Unmasked (17/09/2026). Disponível em: [https://archerhume.com/posts/jevs-architecture-unmasked](https://archerhume.com/posts/jevs-architecture-unmasked)
 * **GitHub:** jaredpalmer/kev. Disponível em: [https://github.com/jaredpalmer/kev](https://github.com/jaredpalmer/kev)
 * **GitHub:** jabr/classifier-benchmark. Disponível em: [https://github.com/jabr/classifier-benchmark](https://github.com/jabr/classifier-benchmark)
