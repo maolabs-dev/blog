@@ -9,16 +9,16 @@ tags:
 published: true
 ---
 
-**TL;DR;** Este blog roda num k3s, um Kubernetes enxuto, numa única VPS. Cinco recursos, em três arquivos, colocam ele no ar: um `Namespace` com um `Secret` para a chave da aplicação, um `Deployment` que mantém o container rodando, um `Service` que dá um endereço fixo para ele dentro do cluster e um `Ingress` que recebe o tráfego de fora com HTTPS. O `Ingress` sozinho não faz nada: ele depende de um Ingress Controller e, para o certificado, do cert-manager, que são instalados à parte. E o controller que uso, o ingress-nginx, foi aposentado e não recebe mais correções de segurança. Os manifestos abaixo são os que estão no repositório do blog, na pasta `k8s/`.
+**TL;DR;** Este blog roda num k3s, um Kubernetes enxuto, numa única VPS. Cinco recursos, em três arquivos, colocam ele no ar: um `Namespace` com um `Secret` para a chave da aplicação, um `Deployment` que mantém o container rodando, um `Service` que dá um endereço fixo para ele dentro do cluster e um `Ingress` que recebe o tráfego de fora com HTTPS, mais um `Middleware` do Traefik para redirecionar HTTP. O `Ingress` sozinho não faz nada: ele depende de um Ingress Controller e, para o certificado, do cert-manager, que são instalados à parte. O controller deste blog é o Traefik, que já vem com o k3s. Até novembro de 2026 era o ingress-nginx, que foi aposentado e deixou de receber correções de segurança. Os manifestos abaixo são os que estão no repositório do blog, na pasta `k8s/`.
 
-**Atualização (28/11/2026):** este post foi reescrito com os manifestos reais do blog. A versão original, de maio, usava exemplos genéricos que não funcionavam juntos.
+**Atualização (28/11/2026):** este post foi reescrito com os manifestos reais do blog. A versão original, de maio, usava exemplos genéricos que não funcionavam juntos. No mesmo dia, troquei o ingress-nginx pelo Traefik, e os exemplos já mostram a configuração nova.
 
 ### O caminho de uma requisição
 
 Antes dos YAMLs, o caminho inteiro. Quando alguém abre `https://blog.maolabs.com.br`:
 
 1. O DNS aponta para o IP da VPS.
-2. O **Ingress Controller** (no meu caso, o ingress-nginx) recebe a conexão nas portas 80 e 443, encerra o TLS e lê as regras dos `Ingress` do cluster.
+2. O **Ingress Controller** (no meu caso, o Traefik) recebe a conexão nas portas 80 e 443, encerra o TLS e lê as regras dos `Ingress` do cluster.
 3. A regra do blog manda a requisição para o **Service** `maolabs-blog-service`.
 4. O Service repassa para um dos **Pods** criados pelo **Deployment**, onde o PHP responde.
 
@@ -140,19 +140,29 @@ spec:
 
 ### Ingress
 
-O `Ingress` é uma lista de regras: para tal host e tal caminho, mande para tal Service.
+O `Ingress` é uma lista de regras: para tal host e tal caminho, mande para tal Service. No mesmo arquivo fica um `Middleware`, recurso próprio do Traefik, que redireciona HTTP para HTTPS:
 
 ```yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+  namespace: maolabs
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: maolabs-blog-ingress
   namespace: maolabs
   annotations:
-    nginx.ingress.kubernetes.io/ssl-redirect: "true"
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.middlewares: maolabs-redirect-https@kubernetescrd
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
   tls:
     - hosts:
         - blog.maolabs.com.br
@@ -170,19 +180,19 @@ spec:
                   number: 80
 ```
 
-O ponto que mais confunde quem está começando: **criar um Ingress não faz nada sozinho**. Alguém precisa ler essas regras e atender as conexões, e esse alguém é o Ingress Controller, instalado à parte. O `ingressClassName: nginx` diz qual controller deve cuidar deste Ingress. Sem controller, o `kubectl apply` funciona e nenhuma requisição chega.
+O ponto que mais confunde quem está começando: **criar um Ingress não faz nada sozinho**. Alguém precisa ler essas regras e atender as conexões, e esse alguém é o Ingress Controller, instalado à parte. O `ingressClassName: traefik` diz qual controller deve cuidar deste Ingress. Sem controller, o `kubectl apply` funciona e nenhuma requisição chega.
 
 O HTTPS segue a mesma lógica. O bloco `tls` só diz em qual Secret está o certificado. Quem pede o certificado ao Let's Encrypt e renova antes de vencer é o cert-manager, também instalado à parte. A anotação `cert-manager.io/cluster-issuer` aponta para um `ClusterIssuer`, o recurso que diz ao cert-manager de onde pedir os certificados.
 
-Cortei uma anotação do nginx que limita o tamanho do corpo das requisições, que não muda nada para entender o exemplo.
+O redirecionamento entra pela anotação `router.middlewares`, no formato `<namespace>-<nome>@kubernetescrd`. Fiz o redirecionamento por rota, e não para todo o tráfego HTTP, para não atrapalhar a validação do Let's Encrypt, que chega por HTTP.
 
-No k3s há mais dois detalhes. O primeiro é que ele já vem com o Traefik como Ingress Controller. Para usar o ingress-nginx, instalei o k3s com o Traefik desativado (`--disable traefik`); sem isso, os dois disputariam as portas 80 e 443. O segundo é que o ingress-nginx é exposto por um Service do tipo `LoadBalancer`, e o ServiceLB, componente do próprio k3s, associa esse Service ao IP da VPS. É isso que faz as portas da máquina chegarem ao controller. Na nuvem, esse papel seria de um balanceador do provedor.
+No k3s, o Traefik já vem instalado como Ingress Controller, e a configuração dele fica num `HelmChartConfig` em `/var/lib/rancher/k3s/server/manifests/`. Ele é exposto por um Service do tipo `LoadBalancer`, e o ServiceLB, componente do próprio k3s, associa esse Service ao IP da VPS. É isso que faz as portas da máquina chegarem ao controller. Na nuvem, esse papel seria de um balanceador do provedor.
 
 ### O que fica fora dos YAMLs
 
 Os três arquivos não contam a história toda. Fica de fora:
 
-- **A infraestrutura do cluster:** o ingress-nginx, o cert-manager e o `ClusterIssuer` do Let's Encrypt foram instalados uma vez, à parte.
+- **A infraestrutura do cluster:** a configuração do Traefik, o cert-manager e o `ClusterIssuer` do Let's Encrypt ficam fora do repositório e foram feitos uma vez, à parte.
 - **Os valores reais dos Secrets:** a `APP_KEY` e o `ghcr-secret`, aplicados na mão na VPS.
 - **O deploy em si:** o GitHub Actions constrói a imagem, envia para o GHCR e roda `kubectl rollout restart` no Deployment. Isso só traz a imagem nova porque a tag é `:latest`: com ela, o Kubernetes baixa a imagem de novo a cada Pod criado. Os manifestos não são reaplicados a cada push, então uma mudança no Ingress ou no Secret precisa de um `kubectl apply` manual.
 
@@ -190,9 +200,9 @@ A ordem para aplicar do zero é a dos arquivos: primeiro o `setup.yaml` (Namespa
 
 ### Ingress e Gateway API
 
-A própria documentação do Kubernetes hoje recomenda o Gateway API em vez do Ingress. O Gateway API é o sucessor: separa a entrada de tráfego (o `Gateway`) das regras de roteamento (as `HTTPRoute`), o que deixa cada equipe cuidar da sua parte. A API do Ingress foi congelada: continua estável e não vai ser removida, mas não recebe mais novidades. Além disso, o projeto ingress-nginx, que é o controller deste blog, foi aposentado. A manutenção acabou em março de 2026, e desde então ele não recebe mais correções de segurança.
+A própria documentação do Kubernetes hoje recomenda o Gateway API em vez do Ingress. O Gateway API é o sucessor: separa a entrada de tráfego (o `Gateway`) das regras de roteamento (as `HTTPRoute`), o que deixa cada equipe cuidar da sua parte. A API do Ingress foi congelada: continua estável e não vai ser removida, mas não recebe mais novidades. Além disso, o projeto ingress-nginx, o controller mais usado com Ingress e o que este blog usava, foi aposentado. A manutenção acabou em março de 2026, e desde então ele não recebe mais correções de segurança.
 
-Minha leitura é que, para quem está começando, o Ingress ainda é a forma mais simples de entender como o tráfego entra no cluster, e quase todo material por aí usa ele. Mas, para um cluster novo, eu já começaria pelo Gateway API ou por um controller mantido. E este blog tem uma migração pendente.
+Minha leitura é que, para quem está começando, o Ingress ainda é a forma mais simples de entender como o tráfego entra no cluster, e quase todo material por aí usa ele. Mas, para um cluster novo, eu já começaria pelo Gateway API ou por um controller mantido. Aqui eu troquei o ingress-nginx pelo Traefik e mantive o Ingress, porque eram poucas regras e o Traefik já vinha com o k3s. O Traefik também entende o Gateway API, então dá para migrar depois sem trocar de controller.
 
 ### Referências
 
@@ -205,4 +215,5 @@ Minha leitura é que, para quem está começando, o Ingress ainda é a forma mai
 * **Kubernetes:** Gateway API (documentação). Disponível em: [https://kubernetes.io/docs/concepts/services-networking/gateway/](https://kubernetes.io/docs/concepts/services-networking/gateway/)
 * **Kubernetes Blog:** Ingress NGINX Retirement: What You Need to Know (11/11/2025). Disponível em: [https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)
 * **K3s:** Networking Services (documentação). Disponível em: [https://docs.k3s.io/networking/networking-services](https://docs.k3s.io/networking/networking-services)
+* **Traefik:** Kubernetes Ingress (documentação). Disponível em: [https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/ingress/](https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/ingress/)
 * **cert-manager:** Securing Ingress Resources (documentação). Disponível em: [https://cert-manager.io/docs/usage/ingress/](https://cert-manager.io/docs/usage/ingress/)
