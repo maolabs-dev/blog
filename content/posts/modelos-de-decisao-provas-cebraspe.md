@@ -113,6 +113,12 @@ Para quem vai usar um modelo de decisão de verdade, a acurácia média importa 
 * **A cobertura cai quando a prova fica difícil:** o Gemini Decision 2 passa de 90% de confiança em 92% dos itens da CGU e em 88% dos do TCU. O Jev 1.16 cai de 77% para 57%. Ele erra pouco porque deixa de ter certeza. Para mim, é esse o comportamento que se quer.
 * **Versões diferentes dão confianças diferentes:** o Jev 1.14 só passa de 90% em cerca de 40% dos itens; o 1.16, em 57% a 77%. É o argumento do [post anterior](/posts/concorrentes-do-jev): trocar de versão muda as probabilidades, e o limite de confiança precisa ser recalibrado.
 
+O total de erros diz pouco sobre o risco. O que importa é onde os erros caem. No TCU, o Liquid errou 8 itens e o modelo da OpenAI errou 10, números parecidos. Mas os 8 erros do Liquid estão todos nos itens em que ele não tinha certeza: num sistema que manda esses itens para uma pessoa, nenhum passaria. O da OpenAI responde sozinho mais itens, 165 contra 140, e 4 dos seus erros vieram com mais de 90% de certeza. Em dois deles, os itens sobre o sermão do Vieira, ele deu 0% de chance de estarem certos, e os dois estavam. Esses erros passariam direto, sem ninguém ver.
+
+<img src="/img/posts/modelos-de-decisao/revisao-humana-tcu.svg" alt="Gráfico com um quadrado por item do TCU para quatro modelos. Liquid d1.3-ultra: responde sozinho 140 itens sem erros e manda 45 para revisão. Gemini Decision 2: 163 sozinho com 1 erro, 22 para revisão. OpenAI gpt-6-luna: 165 sozinho com 4 erros, 19 para revisão. Nemotron: 118 sozinho com 7 erros, 67 para revisão." width="672" style="max-width:100%;height:auto">
+
+A escolha, então, é uma troca. Um modelo mais confiante tira mais trabalho da revisão humana, mas deixa passar mais erros. O Liquid custa mais revisão, 45 itens contra 19, e não deixa passar nenhum. O Gemini Decision 2 fica no meio: manda 22 para revisão e deixa passar 1.
+
 ### Minha leitura
 
 Para julgar afirmações em português formal, esses modelos já funcionam bem, e o custo é irrelevante: as duas provas nos nove modelos, mais o teste com a pergunta invertida, custaram cerca de US$ 0,05. A diferença entre eles aparece nos itens difíceis e na calibração, não na média. Se eu fosse escolher um para classificar documentos em português hoje, testaria primeiro o Gemini Decision 2 e o Liquid d1.3-ultra, e mediria a taxa de revisão humana com um limite de confiança tirado da minha própria amostra.
