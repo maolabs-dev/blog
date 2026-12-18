@@ -26,6 +26,48 @@ As datas importam. A prova da CGU foi aplicada em 13/12, dois ou três dias ante
 
 Extraí dos PDFs cada item junto com o seu texto-base: o texto, o caso ou o comando que vem antes de um grupo de itens. Para cada texto-base, mandei uma requisição para a [API de decisões](https://openrouter.ai/docs/guides/features/decisions) do OpenRouter, um serviço que dá acesso a modelos de várias empresas pela mesma API. O texto-base ia como conteúdo, com uma pergunta de sim ou não por item: "O item está certo?". Todos os modelos receberam exatamente a mesma pergunta, sem exemplos e sem ajuste. Contei como "certo" toda resposta com probabilidade de 0,5 ou mais.
 
+Uma chamada com dois itens de metodologias ágeis do TCU fica assim (encurtei o texto dos itens):
+
+```bash
+curl https://openrouter.ai/api/v1/decisions \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "google/gemini-decision-2",
+    "state": "A respeito de metodologias ágeis, julgue os próximos itens.",
+    "questions": {
+      "item_196": {
+        "type": "noul",
+        "instructions": "Julgue o item de prova a seguir, de acordo com o texto-base, a legislação brasileira e a doutrina. O item está CERTO? Item: No desenvolvimento orientado a testes (TDD), o ciclo segue a ordem vermelho-verde-refatorar, sendo vermelho a etapa que consiste em escrever o código de produção necessário para que o teste passe [...]",
+        "criteria": {
+          "true": "O item está certo: tudo o que ele afirma é correto.",
+          "false": "O item está errado: contém ao menos uma afirmação incorreta."
+        }
+      },
+      "item_199": {
+        "type": "noul",
+        "instructions": "Julgue o item de prova a seguir, [...] O item está CERTO? Item: O desenvolvimento orientado ao comportamento (BDD) estende o conceito do desenvolvimento orientado a testes, focando a colaboração [...] no formato Gherkin.",
+        "criteria": { "...": "os mesmos do item anterior" }
+      }
+    }
+  }'
+```
+
+A resposta traz, para cada item, a probabilidade de "sim" no campo `noul`, e o custo da chamada:
+
+```json
+{
+  "model": "google/gemini-decision-2-20261215",
+  "answers": {
+    "item_196": { "type": "noul", "noul": 0.013, "confidence": 0.987 },
+    "item_199": { "type": "noul", "noul": 0.957, "confidence": 0.957 }
+  },
+  "usage": { "input_tokens": 358, "output_tokens": 0, "cost": 0.0000358 }
+}
+```
+
+O modelo deu 1% de chance de o item 196 estar certo e 96% para o 199. O gabarito concorda: no TDD, a etapa vermelha é escrever o teste que falha, não o código, então o 196 está errado, e o 199 está certo. A chamada custou menos de quatro milésimos de centavo de dólar.
+
 Testei nove modelos: Jev 1.16 e Jev 1.14 (TypeSafe, a empresa que criou o Jev), Gemini Decision 2 e Gemini Decision 1 (Google), Nemotron 3.5 Decision (Nvidia), Microsoft Decision-1.1, Perplexity Decider v1.3, Liquid d1.3-ultra e o modelo de decisões da OpenAI (gpt-6-luna-decisions). O Kev 4B ficou de fora: no OpenRouter, o único provedor dele é marcado como provisório, e a configuração padrão de privacidade da conta não aceita provedores assim.
 
 Para conferir se os modelos estavam lendo os itens, rodei três deles de novo com a pergunta invertida, "O item está errado?": o Gemini Decision 2, o Liquid d1.3-ultra e o Jev 1.16. Se o modelo lê o item, a probabilidade de "errado" deve ser o complemento da de "certo". Foi o que aconteceu: a diferença média entre as duas ficou abaixo de 0,03, e o acerto se manteve.
