@@ -51,6 +51,10 @@ No dia 16, a TypeSafe lançou o Jev 1.16. O post de lançamento avisa logo no co
 
 A justificativa da empresa é que, ao usar um modelo por API, as dependências podem quebrar sem aviso, e que o costume de desativar LLMs é estranho para software de produção.
 
+### E em português?
+
+Procurei números de acurácia em português do Brasil e não achei nenhum, nem dos fabricantes, nem de avaliações independentes. O mais perto é a mesma tabela do Google, que traz o Global-MMLU-Lite, um teste de conhecimento geral em vários idiomas, com o português entre eles. Na média dos idiomas que não são o inglês, o Gemini Decision 2 acerta 89,4%, o Gemini Decision 1 acerta 86,0% e o Jev 1.14 acerta 85,0%. É uma média, não um resultado só do português. A Nvidia diz apenas que o modelo foi treinado com texto em inglês e em outros idiomas, sem citar o português nem dar números. A TypeSafe disse que o Jev 1.14 melhorou o suporte a vários idiomas, também sem números. Para quem vai classificar textos em português, a única medida confiável por enquanto é a que você fizer com os seus próprios dados.
+
 ### Minha leitura
 
 Em setembro, a dúvida era se alguém conseguiria copiar o Jev. Hoje a dúvida é por que escolher o Jev entre tantas opções. A categoria se firmou: a Nvidia adotou o mesmo caminho de API, e o Google passou à frente no ranking.
@@ -67,4 +71,6 @@ A ressalva de sempre continua: os números de velocidade e de acurácia vêm das
 * **NVIDIA Technical Blog:** NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents (15/12/2026). Disponível em: [https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/)
 * **Hugging Face:** nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 (15/12/2026). Disponível em: [https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4)
 * **Google:** Gemini Decision 2: A frontier decision model (15/12/2026). Disponível em: [https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)
+* **Hugging Face:** CohereLabs/Global-MMLU-Lite. Disponível em: [https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite](https://huggingface.co/datasets/CohereLabs/Global-MMLU-Lite)
+* **TypeSafe AI:** Changelog. Disponível em: [https://docs.typesafe.ai/changelog](https://docs.typesafe.ai/changelog)
 * **TypeSafe AI:** Jev 1.16: One small step for model number, one giant leap for prod (16/12/2026). Disponível em: [https://typesafe.ai/blog/jev-1-16](https://typesafe.ai/blog/jev-1-16)
