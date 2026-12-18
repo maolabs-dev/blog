@@ -1,0 +1,75 @@
+---
+title: "Nove modelos de decisão em duas provas do Cebraspe"
+slug: "modelos-de-decisao-provas-cebraspe"
+date: "2026-12-17"
+excerpt: "Rodei nove modelos de decisão em 355 itens de certo ou errado das provas de auditor da CGU e do TCU. Todos passaram de 89%, menos o Nemotron no TCU, e a maioria não errou nenhum item quando dizia ter mais de 90% de certeza."
+tags:
+  - ia
+  - arquitetura
+published: true
+---
+
+**TL;DR;** Rodei nove modelos de decisão em duas provas de auditor do Cebraspe, a da CGU (dezembro de 2026) e a do TCU (fevereiro de 2026), somando 355 itens de certo ou errado em português. Na CGU, todos acertaram entre 95,9% e 99,4%. No TCU, que é mais difícil, ficaram entre 89,2% e 96,8%, com uma exceção: o Nemotron, da Nvidia, caiu para 78,4%. Nas duas provas juntas, o Gemini Decision 2 e o Liquid d1.3-ultra empataram em primeiro, com 346 acertos em 355. O dado mais útil não é a acurácia: quando os modelos diziam ter mais de 90% de certeza, quase não erravam. O teste inteiro custou cerca de US$ 0,05.
+
+### Por que provas do Cebraspe
+
+No [post sobre os concorrentes do Jev](/posts/concorrentes-do-jev), escrevi que não há números publicados desses modelos em português e que a medida confiável é a que você faz com os seus dados. Provas de concurso público são um bom teste para isso, em especial as do Cebraspe, uma das maiores bancas que organizam concursos no Brasil. Nas provas dele, cada item é uma afirmação que o candidato julga como certa ou errada. Essa é exatamente a pergunta que um [modelo de decisão](/posts/jev-e-kev) responde: ele devolve a probabilidade de "sim", não um texto.
+
+Usei duas provas de auditor da área de tecnologia da informação:
+
+* **CGU (Controladoria-Geral da União):** prova de Auditor Federal de Finanças e Controle, cargo de Desenvolvimento de Sistemas, aplicada em 13/12/2026. São 170 itens de conhecimentos básicos, complementares e específicos de TI. O gabarito ainda é preliminar: a banca só publica o definitivo depois de analisar os recursos dos candidatos, e pode trocar ou anular respostas.
+* **TCU (Tribunal de Contas da União):** prova de Auditor Federal de Controle Externo, orientação Auditoria de Tecnologia da Informação, aplicada em 22/02/2026. São 200 itens de conhecimentos básicos e específicos de TI. Usei o gabarito definitivo e tirei os 15 itens que a banca anulou, o que deixa 185.
+
+As datas importam. A prova da CGU foi aplicada em 13/12, dois ou três dias antes do lançamento do Nemotron, do Gemini Decision 2 e do Jev 1.16, e depois de todos os outros modelos testados. Mesmo nos mais novos, ela chegou tarde demais para entrar no treino. A do TCU e o seu gabarito, ao contrário, já estavam na internet havia meses.
+
+### Como foi o teste
+
+Extraí dos PDFs cada item junto com o seu texto-base: o texto, o caso ou o comando que vem antes de um grupo de itens. Para cada texto-base, mandei uma requisição para a [API de decisões](https://openrouter.ai/docs/guides/features/decisions) do OpenRouter, um serviço que dá acesso a modelos de várias empresas pela mesma API. O texto-base ia como conteúdo, com uma pergunta de sim ou não por item: "O item está certo?". Todos os modelos receberam exatamente a mesma pergunta, sem exemplos e sem ajuste. Contei como "certo" toda resposta com probabilidade de 0,5 ou mais.
+
+Testei nove modelos: Jev 1.16 e Jev 1.14 (TypeSafe, a empresa que criou o Jev), Gemini Decision 2 e Gemini Decision 1 (Google), Nemotron 3.5 Decision (Nvidia), Microsoft Decision-1.1, Perplexity Decider v1.3, Liquid d1.3-ultra e o modelo de decisões da OpenAI (gpt-6-luna-decisions). O Kev 4B ficou de fora: no OpenRouter, o único provedor dele é marcado como provisório, e a configuração padrão de privacidade da conta não aceita provedores assim.
+
+Para conferir se os modelos estavam lendo os itens, rodei três deles de novo com a pergunta invertida, "O item está errado?": o Gemini Decision 2, o Liquid d1.3-ultra e o Jev 1.16. Se o modelo lê o item, a probabilidade de "errado" deve ser o complemento da de "certo". Foi o que aconteceu: a diferença média entre as duas ficou abaixo de 0,03, e o acerto se manteve.
+
+### Os resultados
+
+Acerto em cada prova, CGU primeiro e TCU depois:
+
+* **Gemini Decision 2:** 98,2% e 96,8%
+* **Liquid d1.3-ultra:** 99,4% e 95,7%
+* **Gemini Decision 1:** 98,8% e 94,6%
+* **OpenAI gpt-6-luna-decisions:** 95,9% e 94,6%
+* **Jev 1.16:** 97,1% e 93,5%
+* **Perplexity Decider v1.3:** 97,1% e 93,0%
+* **Microsoft Decision-1.1:** 97,1% e 91,9%
+* **Jev 1.14:** 95,9% e 89,2%
+* **Nemotron 3.5 Decision:** 96,5% e 78,4%
+
+Para comparar, existe uma velha regra de concurseiro: marcar "errado" em todo item com palavras como "somente", "sempre" ou "exclusivamente", e "certo" no resto. Ela acerta 71,8% na CGU e 53,5% no TCU. Chutar a mesma resposta em tudo acerta cerca de 52% nas duas.
+
+Alguns pontos chamam a atenção:
+
+* **O TCU foi mais difícil para todos.** Todos os modelos se saíram pior no TCU, apesar de essa prova estar na internet antes dos modelos e a da CGU não. Por isso, acho que a memória não explica o resultado. A regra das palavras absolutas sugere outra explicação: os itens da CGU dão mais pistas.
+* **Português foi a parte mais difícil.** Nos 20 itens de língua portuguesa do TCU, os modelos acertaram de 75% a 95%, e o Nemotron, 60%. Nos específicos de TI, ficaram de 92% a 99%, sem contar o Nemotron. Os itens que mais modelos erraram são de interpretação de texto: num item sobre um sermão do Padre Antônio Vieira, oito dos nove erraram.
+* **O Nemotron tende a dizer "certo".** No TCU, ele marcou 120 dos 185 itens como certos, quando o gabarito tem 88. Na CGU, isso não apareceu: ele marcou 88 dos 170 como certos, o mesmo número do gabarito. É um modelo de pesos abertos com 8B de parâmetros.
+* **O Jev 1.16 melhorou em relação ao 1.14:** de 95,9% para 97,1% na CGU e de 89,2% para 93,5% no TCU.
+* **Juntar os modelos ajuda pouco.** A média das probabilidades dos nove acerta 98,8% na CGU, abaixo do Liquid, e 97,8% no TCU, um ponto acima do Gemini Decision 2.
+
+### O que importa é a confiança
+
+Para quem vai usar um modelo de decisão de verdade, a acurácia média importa menos do que saber quando confiar na resposta. Por isso também medi o que aconteceria se o modelo só respondesse quando a probabilidade passasse de 90% para um lado ou para o outro, deixando o resto para uma pessoa revisar.
+
+* **Poucos erros acima de 90%:** cinco dos nove modelos não erraram nenhum item com essa confiança, nas duas provas: Liquid d1.3-ultra, Gemini Decision 1, Microsoft Decision-1.1, Jev 1.16 e Jev 1.14. O Gemini Decision 2 e o Perplexity Decider erraram um item cada, no TCU, entre mais de 120 respondidos com essa confiança. O da OpenAI errou quatro em cada prova, e o Nemotron, dois na CGU e sete no TCU.
+* **A cobertura cai quando a prova fica difícil:** o Gemini Decision 2 passa de 90% de confiança em 92% dos itens da CGU e em 88% dos do TCU. O Jev 1.16 cai de 77% para 57%. Ele erra pouco porque deixa de ter certeza. Para mim, é esse o comportamento que se quer.
+* **Versões diferentes dão confianças diferentes:** o Jev 1.14 só passa de 90% em cerca de 40% dos itens; o 1.16, em 57% a 77%. É o argumento do [post anterior](/posts/concorrentes-do-jev): trocar de versão muda as probabilidades, e o limite de confiança precisa ser recalibrado.
+
+### Minha leitura
+
+Para julgar afirmações em português formal, esses modelos já funcionam bem, e o custo é irrelevante: as duas provas nos nove modelos, mais o teste com a pergunta invertida, custaram cerca de US$ 0,05. A diferença entre eles aparece nos itens difíceis e na calibração, não na média. Se eu fosse escolher um para classificar documentos em português hoje, testaria primeiro o Gemini Decision 2 e o Liquid d1.3-ultra, e mediria a taxa de revisão humana com um limite de confiança tirado da minha própria amostra.
+
+O teste tem limites. São só duas provas, da mesma banca e do mesmo tipo de cargo, e o gabarito da CGU ainda pode mudar. Itens no estilo do Cebraspe são comuns na internet em português, então os modelos podem ter visto muitos parecidos, mesmo sem ter visto esses. E acertar prova não é o mesmo que classificar os seus documentos: o teste mostra que vale a pena testar, não que dispensa testar.
+
+### Referências
+
+* **Cebraspe:** CGU 26 AFFC, concurso para Auditor Federal de Finanças e Controle. Disponível em: [https://www.cebraspe.org.br/concursos/CGU_26_AFFC](https://www.cebraspe.org.br/concursos/CGU_26_AFFC)
+* **Cebraspe:** TCU 25 AUFC, concurso para Auditor Federal de Controle Externo. Disponível em: [https://www.cebraspe.org.br/concursos/TCU_25_AUFC](https://www.cebraspe.org.br/concursos/TCU_25_AUFC)
+* **OpenRouter:** Decisions API. Disponível em: [https://openrouter.ai/docs/guides/features/decisions](https://openrouter.ai/docs/guides/features/decisions)

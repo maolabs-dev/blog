@@ -57,7 +57,7 @@ Para os modelos desta semana, ainda não existe número de acurácia só em port
 
 Para os modelos anteriores, existem testes independentes. Em outubro, o Fabio Akita comparou 23 modelos de decisão com casos em inglês e em português do Brasil, metade em cada idioma. Nos 84 casos em português, o Jev acertou 97,6%, o mesmo que em inglês. O Microsoft Decision-1 e o Perplexity Decider acertaram 100%. Alguns modelos abertos perderam bastante na tradução: o Kev 9B caiu de 92,9% em inglês para 83,3% em português. O próprio Akita avisa que o teste é sintético e pequeno, com casos escritos com ajuda de IA. Ele também recalculou o único teste anterior do Jev em português que encontrou, com as questões do ENEM 2025: o Jev acertou 103 questões, contra 102 de um modelo aberto de 120B, um empate estatístico. E um estudo brasileiro publicado no arXiv usou o Jev para julgar a relevância de documentos em português, com concordância exata de 53% a 65% com os julgamentos de referência.
 
-Nenhum desses testes inclui o Nemotron ou o Gemini Decision 2. Para quem vai classificar textos em português com eles, a única medida confiável por enquanto é a que você fizer com os seus próprios dados.
+Nenhum desses testes inclui o Nemotron ou o Gemini Decision 2. Para quem vai classificar textos em português com eles, a única medida confiável por enquanto é a que você fizer com os seus próprios dados. Foi o que eu fiz em seguida: rodei esses modelos em duas provas de concurso do Cebraspe, e os resultados estão [neste post](/posts/modelos-de-decisao-provas-cebraspe).
 
 ### Minha leitura
 
