@@ -44,6 +44,8 @@ Acerto em cada prova, CGU primeiro e TCU depois:
 * **Jev 1.14:** 95,9% e 89,2%
 * **Nemotron 3.5 Decision:** 96,5% e 78,4%
 
+<img src="/img/posts/modelos-de-decisao/acerto-por-prova.svg" alt="Gráfico com o acerto de cada um dos nove modelos na CGU e no TCU. Todos caem no TCU; o Nemotron cai de 96,5% para 78,4%." width="672" style="max-width:100%;height:auto">
+
 Para comparar, existe uma velha regra de concurseiro: marcar "errado" em todo item com palavras como "somente", "sempre" ou "exclusivamente", e "certo" no resto. Ela acerta 71,8% na CGU e 53,5% no TCU. Chutar a mesma resposta em tudo acerta cerca de 52% nas duas.
 
 Alguns pontos chamam a atenção:
@@ -57,6 +59,8 @@ Alguns pontos chamam a atenção:
 ### O que importa é a confiança
 
 Para quem vai usar um modelo de decisão de verdade, a acurácia média importa menos do que saber quando confiar na resposta. Por isso também medi o que aconteceria se o modelo só respondesse quando a probabilidade passasse de 90% para um lado ou para o outro, deixando o resto para uma pessoa revisar.
+
+<img src="/img/posts/modelos-de-decisao/confianca-tcu.svg" alt="Gráfico com a parte dos itens do TCU que cada modelo respondeu com mais de 90% de certeza e quantos desses ele errou. OpenAI 90% com 4 erros, Gemini Decision 2 88% com 1 erro, Liquid 76% sem erros, Jev 1.16 57% sem erros, Nemotron 64% com 7 erros." width="672" style="max-width:100%;height:auto">
 
 * **Poucos erros acima de 90%:** cinco dos nove modelos não erraram nenhum item com essa confiança, nas duas provas: Liquid d1.3-ultra, Gemini Decision 1, Microsoft Decision-1.1, Jev 1.16 e Jev 1.14. O Gemini Decision 2 e o Perplexity Decider erraram um item cada, no TCU, entre mais de 120 respondidos com essa confiança. O da OpenAI errou quatro em cada prova, e o Nemotron, dois na CGU e sete no TCU.
 * **A cobertura cai quando a prova fica difícil:** o Gemini Decision 2 passa de 90% de confiança em 92% dos itens da CGU e em 88% dos do TCU. O Jev 1.16 cai de 77% para 57%. Ele erra pouco porque deixa de ter certeza. Para mim, é esse o comportamento que se quer.
