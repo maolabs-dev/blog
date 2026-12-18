@@ -9,7 +9,7 @@ tags:
 published: true
 ---
 
-**TL;DR;** Rodei nove modelos de decisão em duas provas de auditor do Cebraspe, a da CGU (dezembro de 2026) e a do TCU (fevereiro de 2026), somando 355 itens de certo ou errado em português. Na CGU, todos acertaram entre 95,9% e 99,4%. No TCU, que é mais difícil, ficaram entre 89,2% e 96,8%, com uma exceção: o Nemotron, da Nvidia, caiu para 78,4%. Nas duas provas juntas, o Gemini Decision 2 e o Liquid d1.3-ultra empataram em primeiro, com 346 acertos em 355. O dado mais útil não é a acurácia: quando os modelos diziam ter mais de 90% de certeza, quase não erravam. O teste inteiro custou cerca de US$ 0,05.
+**TL;DR;** Rodei nove modelos de decisão em duas provas de auditor do Cebraspe, a da CGU (dezembro de 2026) e a do TCU (fevereiro de 2026), somando 355 itens de certo ou errado em português. Na CGU, todos acertaram entre 95,9% e 99,4%. No TCU, que é mais difícil, ficaram entre 89,2% e 96,8%, com uma exceção: o Nemotron, da Nvidia, caiu para 78,4%. Nas duas provas juntas, o Gemini Decision 2 e o Liquid d1.3-ultra empataram em primeiro, com 346 acertos em 355. O dado mais útil não é a acurácia: quando os modelos diziam ter mais de 90% de certeza, quase não erravam. Todos os testes juntos custaram cerca de US$ 0,07.
 
 ### Por que provas do Cebraspe
 
@@ -119,9 +119,22 @@ O total de erros diz pouco sobre o risco. O que importa é onde os erros caem. N
 
 A escolha, então, é uma troca. Um modelo mais confiante tira mais trabalho da revisão humana, mas deixa passar mais erros. O Liquid custa mais revisão, 45 itens contra 19, e não deixa passar nenhum. O Gemini Decision 2 fica no meio: manda 22 para revisão e deixa passar 1.
 
+### E se o modelo pudesse dizer "não sei"?
+
+Em vez de cortar pela confiança, dá para oferecer a dúvida como resposta. Rodei a prova do TCU de novo nos nove modelos, agora com uma pergunta do tipo `choice`, que escolhe uma entre várias opções: "certo", "errado" ou "revisar", descrita como o caso em que não é possível ter segurança e o item deve ir para uma pessoa.
+
+Quase ninguém usou a saída:
+
+* **Nenhum item para revisão:** Gemini Decision 2, Gemini Decision 1, OpenAI, Microsoft e Perplexity.
+* **Poucos itens:** o Jev 1.16 mandou 1, o Jev 1.14 mandou 2, o Liquid, 7, e o Nemotron, 14.
+
+O Liquid mostra bem a diferença. Com o limite de 90%, ele manda 45 itens para revisão e nenhum erro passa. Com a opção "revisar", manda 7 e deixa passar 6 erros. Os 7 foram bem escolhidos, porque ele erraria 5 deles se tivesse que decidir, mas são poucos.
+
+Comparei também as duas formas com o mesmo número de itens revisados, e nenhuma ganhou sempre: os erros que passam ficam próximos. A vantagem do limite é outra: quem decide quanto vai para revisão é você, não o modelo. Testei só uma redação para a opção "revisar", e outra talvez mude o resultado.
+
 ### Minha leitura
 
-Para julgar afirmações em português formal, esses modelos já funcionam bem, e o custo é irrelevante: as duas provas nos nove modelos, mais o teste com a pergunta invertida, custaram cerca de US$ 0,05. A diferença entre eles aparece nos itens difíceis e na calibração, não na média. Se eu fosse escolher um para classificar documentos em português hoje, testaria primeiro o Gemini Decision 2 e o Liquid d1.3-ultra, e mediria a taxa de revisão humana com um limite de confiança tirado da minha própria amostra.
+Para julgar afirmações em português formal, esses modelos já funcionam bem, e o custo é irrelevante: as duas provas nos nove modelos, mais os testes com a pergunta invertida e com a opção "revisar", custaram cerca de US$ 0,07. A diferença entre eles aparece nos itens difíceis e na calibração, não na média. Se eu fosse escolher um para classificar documentos em português hoje, testaria primeiro o Gemini Decision 2 e o Liquid d1.3-ultra, e mediria a taxa de revisão humana com um limite de confiança tirado da minha própria amostra.
 
 O teste tem limites. São só duas provas, da mesma banca e do mesmo tipo de cargo, e o gabarito da CGU ainda pode mudar. Itens no estilo do Cebraspe são comuns na internet em português, então os modelos podem ter visto muitos parecidos, mesmo sem ter visto esses. E acertar prova não é o mesmo que classificar os seus documentos: o teste mostra que vale a pena testar, não que dispensa testar.
 
