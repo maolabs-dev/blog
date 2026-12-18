@@ -66,6 +66,11 @@ A resposta traz, para cada item, a probabilidade de "sim" no campo `noul`, e o c
 }
 ```
 
+Dois campos merecem explicação:
+
+* **`noul`:** é o nome que a TypeSafe deu à pergunta de sim ou não quando criou a API do Jev, e os outros modelos de decisão adotaram o mesmo formato. Ele aparece duas vezes: em `type`, para dizer que a pergunta é de sim ou não, e como campo da resposta, com a probabilidade de "sim", de 0 a 1. A documentação não explica a origem do nome. O campo `confidence` diz o quanto o modelo está seguro para um lado ou para o outro: nos dois itens, é a maior entre a probabilidade de "sim" e a de "não".
+* **`model`:** no pedido, mandei `google/gemini-decision-2`, que é um apelido para a versão mais recente do modelo. Na resposta, o OpenRouter devolve a versão exata que respondeu, com a data dela no fim: `google/gemini-decision-2-20261215`. Se o Google publicar uma versão nova, o apelido pode passar a apontar para ela, e as probabilidades podem mudar. Por isso vale guardar esse código junto com cada resultado, e foi por ele que soube as datas das versões testadas.
+
 O modelo deu 1% de chance de o item 196 estar certo e 96% para o 199. O gabarito concorda: no TDD, a etapa vermelha é escrever o teste que falha, não o código, então o 196 está errado, e o 199 está certo. A chamada custou menos de quatro milésimos de centavo de dólar.
 
 Testei nove modelos: Jev 1.16 e Jev 1.14 (TypeSafe, a empresa que criou o Jev), Gemini Decision 2 e Gemini Decision 1 (Google), Nemotron 3.5 Decision (Nvidia), Microsoft Decision-1.1, Perplexity Decider v1.3, Liquid d1.3-ultra e o modelo de decisões da OpenAI (gpt-6-luna-decisions). O Kev 4B ficou de fora: no OpenRouter, o único provedor dele é marcado como provisório, e a configuração padrão de privacidade da conta não aceita provedores assim.
@@ -119,3 +124,4 @@ O teste tem limites. São só duas provas, da mesma banca e do mesmo tipo de car
 * **Cebraspe:** CGU 26 AFFC, concurso para Auditor Federal de Finanças e Controle. Disponível em: [https://www.cebraspe.org.br/concursos/CGU_26_AFFC](https://www.cebraspe.org.br/concursos/CGU_26_AFFC)
 * **Cebraspe:** TCU 25 AUFC, concurso para Auditor Federal de Controle Externo. Disponível em: [https://www.cebraspe.org.br/concursos/TCU_25_AUFC](https://www.cebraspe.org.br/concursos/TCU_25_AUFC)
 * **OpenRouter:** Decisions API. Disponível em: [https://openrouter.ai/docs/guides/features/decisions](https://openrouter.ai/docs/guides/features/decisions)
+* **TypeSafe:** Noul. Disponível em: [https://docs.typesafe.ai/primitives/noul](https://docs.typesafe.ai/primitives/noul)
