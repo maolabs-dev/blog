@@ -75,7 +75,7 @@ O modelo deu 1% de chance de o item 196 estar certo e 96% para o 199. O gabarito
 
 Testei nove modelos: Jev 1.16 e Jev 1.14 (TypeSafe, a empresa que criou o Jev), Gemini Decision 2 e Gemini Decision 1 (Google), Nemotron 3.5 Decision (Nvidia), Microsoft Decision-1.1, Perplexity Decider v1.3, Liquid d1.3-ultra e o modelo de decisões da OpenAI (gpt-6-luna-decisions). O Kev 4B ficou de fora: no OpenRouter, o único provedor dele é marcado como provisório, e a configuração padrão de privacidade da conta não aceita provedores assim.
 
-Para conferir se os modelos estavam lendo os itens, rodei três deles de novo com a pergunta invertida, "O item está errado?": o Gemini Decision 2, o Liquid d1.3-ultra e o Jev 1.16. Se o modelo lê o item, a probabilidade de "errado" deve ser o complemento da de "certo". Foi o que aconteceu: a diferença média entre as duas ficou abaixo de 0,03, e o acerto se manteve.
+Para conferir se os modelos estavam lendo os itens, rodei três deles de novo com a pergunta invertida, "O item está errado?": o Gemini Decision 2, o Liquid d1.3-ultra e o Jev 1.16. Se o modelo lê o item, a probabilidade de "errado" deve ser o complemento da de "certo". Foi o que aconteceu: a diferença média entre as duas ficou em cerca de 0,03 ou menos, e o acerto se manteve.
 
 ### Os resultados
 
