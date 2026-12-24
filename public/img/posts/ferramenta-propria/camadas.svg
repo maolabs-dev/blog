@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 672 330" width="672" height="330" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" role="img" aria-label="Camadas da ferramenta própria">
+<defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs>
+<rect x=".5" y=".5" width="671" height="329" rx="10" fill="#fff" stroke="#e5e7eb"/>
+<rect x="24" y="24" width="290" height="70" rx="8" fill="#257de0"/>
+<text x="169" y="54" text-anchor="middle" font-size="16" font-weight="600" fill="#fff">Nossa interface</text>
+<text x="169" y="76" text-anchor="middle" font-size="13" fill="#fff">terminais, tarefas, memória</text>
+<path d="M169 98V126" stroke="#6b7280" stroke-width="2" marker-start="url(#s)" marker-end="url(#s)"/>
+<text x="184" y="117" font-size="13" fill="#374151">ACP</text>
+<rect x="24" y="130" width="290" height="70" rx="8" fill="#fff" stroke="#6b7280"/>
+<text x="169" y="160" text-anchor="middle" font-size="16" font-weight="600" fill="#374151">CLI do agente</text>
+<text x="169" y="182" text-anchor="middle" font-size="13" fill="#6b7280">lê arquivos, roda comandos</text>
+<path d="M169 204V232" stroke="#6b7280" stroke-width="2" marker-start="url(#s)" marker-end="url(#s)"/>
+<rect x="24" y="236" width="290" height="70" rx="8" fill="#fff" stroke="#6b7280"/>
+<text x="169" y="266" text-anchor="middle" font-size="16" font-weight="600" fill="#374151">Modelo</text>
+<text x="169" y="288" text-anchor="middle" font-size="13" fill="#6b7280">raciocínio e texto</text>
+<path d="M318 59H400" stroke="#6b7280" stroke-width="2" marker-end="url(#s)"/>
+<text x="359" y="49" text-anchor="middle" font-size="13" fill="#374151">eventos</text>
+<rect x="404" y="24" width="244" height="70" rx="8" fill="#fff" stroke="#257de0" stroke-width="2"/>
+<text x="526" y="54" text-anchor="middle" font-size="16" font-weight="600" fill="#374151">Registro local</text>
+<text x="526" y="76" text-anchor="middle" font-size="13" fill="#6b7280">hora, tipo e resultado</text>
+<path d="M526 98V126" stroke="#6b7280" stroke-width="2" marker-end="url(#s)"/>
+<rect x="404" y="130" width="244" height="70" rx="8" fill="#fff" stroke="#257de0" stroke-width="2"/>
+<text x="526" y="160" text-anchor="middle" font-size="16" font-weight="600" fill="#374151">Painel</text>
+<text x="526" y="182" text-anchor="middle" font-size="13" fill="#6b7280">retrabalho, acerto, espera</text>
+<path d="M526 232V204" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#s)"/>
+<rect x="404" y="236" width="244" height="70" rx="8" fill="#fff" stroke="#6b7280" stroke-dasharray="5 4"/>
+<text x="526" y="266" text-anchor="middle" font-size="16" font-weight="600" fill="#374151">Histórico do Git</text>
+<text x="526" y="288" text-anchor="middle" font-size="13" fill="#6b7280">próximo passo</text>
+</svg>
