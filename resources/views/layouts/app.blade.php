@@ -7,6 +7,11 @@
     <title>@yield('title', 'Maolabs Blog')</title>
     <meta name="description" content="@yield('meta_description', 'Blog pessoal sobre arquitetura de software, IA e minimalismo digital.')">
 
+    <!-- Ícones -->
+    <link rel="icon" href="/favicon.ico?v={{ filemtime(public_path('favicon.ico')) }}" sizes="48x48">
+    <link rel="icon" href="/favicon.svg?v={{ filemtime(public_path('favicon.svg')) }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={{ filemtime(public_path('apple-touch-icon.png')) }}">
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
@@ -49,7 +54,7 @@
     <header class="header" role="banner">
         <div class="container header-inner">
             <a href="/" class="brand" aria-label="blog.maolabs — Página inicial">
-                <img src="/img/logo.webp" alt="Logo Maolabs" class="logo" width="40" height="40" fetchpriority="high">
+                @include('partials.logo')
                 <span>blog<span class="dot">.maolabs</span></span>
             </a>
 
